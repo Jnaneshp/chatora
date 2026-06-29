@@ -17,6 +17,7 @@ import {
   LogOut,
   ChevronLeft,
 } from "lucide-react";
+import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -35,7 +36,7 @@ const DashboardLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background flex" style={{ background: 'radial-gradient(ellipse at 20% 0%, hsl(263 70% 58% / 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, hsl(187 94% 43% / 0.04) 0%, transparent 50%), hsl(228 25% 8%)' }}>
+    <div className="min-h-screen bg-background flex transition-colors duration-300">
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
@@ -51,7 +52,6 @@ const DashboardLayout = () => {
           collapsed ? "w-16" : "w-64",
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
-        style={{ background: 'linear-gradient(180deg, hsl(228 22% 11%) 0%, hsl(228 25% 8%) 100%)' }}
       >
         {/* Logo */}
         <div className={cn(
@@ -110,10 +110,22 @@ const DashboardLayout = () => {
 
         {/* User section */}
         <div className={cn(
-          "p-4 border-t border-sidebar-border",
+          "p-4 border-t border-sidebar-border flex flex-col gap-2",
           collapsed && "px-2"
         )}>
+          {!collapsed && (
+            <div className="flex justify-between items-center mb-1 px-1">
+              <span className="text-xs text-sidebar-foreground/50 uppercase tracking-widest font-semibold">Appearance</span>
+              <ThemeToggle />
+            </div>
+          )}
+          {collapsed && (
+            <div className="flex justify-center mb-1">
+              <ThemeToggle />
+            </div>
+          )}
           <Link
+
             to="/"
             className={cn(
               "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-all duration-200",

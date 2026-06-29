@@ -68,11 +68,11 @@ const DashboardOverview = () => {
   };
 
   const statCards = [
-    { label: "Total Messages", value: stats.totalMessages, icon: MessageSquare, color: "text-violet-400", bg: "from-violet-500/20 to-violet-600/5", border: "border-violet-500/20" },
-    { label: "Conversations", value: stats.totalConversations, icon: Users, color: "text-cyan-400", bg: "from-cyan-500/20 to-cyan-600/5", border: "border-cyan-500/20" },
-    { label: "Total Bookings", value: stats.totalBookings, icon: Calendar, color: "text-emerald-400", bg: "from-emerald-500/20 to-emerald-600/5", border: "border-emerald-500/20" },
-    { label: "Active FAQs", value: stats.activeFaqs, icon: Bot, color: "text-purple-400", bg: "from-purple-500/20 to-purple-600/5", border: "border-purple-500/20" },
-    { label: "Active Services", value: stats.activeServices, icon: Briefcase, color: "text-amber-400", bg: "from-amber-500/20 to-amber-600/5", border: "border-amber-500/20" },
+    { label: "Total Messages", value: stats.totalMessages, icon: MessageSquare, color: "text-blue-500", bg: "bg-blue-500/10" },
+    { label: "Conversations", value: stats.totalConversations, icon: Users, color: "text-purple-500", bg: "bg-purple-500/10" },
+    { label: "Total Bookings", value: stats.totalBookings, icon: Calendar, color: "text-green-500", bg: "bg-green-500/10" },
+    { label: "Active FAQs", value: stats.activeFaqs, icon: Bot, color: "text-orange-500", bg: "bg-orange-500/10" },
+    { label: "Active Services", value: stats.activeServices, icon: Briefcase, color: "text-blue-500", bg: "bg-blue-500/10" },
   ];
 
   if (isLoading) {
@@ -123,10 +123,10 @@ const DashboardOverview = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
           >
-            <Card variant="glass" className={`hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 border ${stat.border}`}>
-              <CardContent className={`p-6 bg-gradient-to-br ${stat.bg} rounded-xl`}>
+            <Card className="hover:border-primary/30 transition-all duration-300 hover:shadow-sm border-border">
+              <CardContent className="p-6">
                 <div className="flex items-center justify-between">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${stat.bg} flex items-center justify-center ring-1 ring-white/10`}>
+                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${stat.bg}`}>
                     <stat.icon className={`w-5 h-5 ${stat.color}`} />
                   </div>
                 </div>
@@ -148,7 +148,7 @@ const DashboardOverview = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
-        <Card variant="glass">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-primary" />
@@ -167,7 +167,7 @@ const DashboardOverview = () => {
                     key={conv.id || index}
                     className="flex items-start gap-3 p-3 rounded-lg hover:bg-secondary/50 transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-accent/30 flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
                       <span className="text-sm font-medium text-foreground">
                         {getInitials(conv.customer_name || conv.customer_phone)}
                       </span>

@@ -51,10 +51,10 @@ const Analytics = () => {
       if (bookRes.success) {
         const statusData = bookRes.data.bookingsByStatus;
         const pieData = [
-          { name: "Pending", value: statusData.pending, color: "hsl(45, 93%, 58%)" },
-          { name: "Confirmed", value: statusData.confirmed, color: "hsl(142, 71%, 45%)" },
-          { name: "Completed", value: statusData.completed, color: "hsl(220, 90%, 56%)" },
-          { name: "Cancelled", value: statusData.cancelled, color: "hsl(0, 72%, 51%)" },
+          { name: "Pending", value: statusData.pending, color: "#F59E0B" },
+          { name: "Confirmed", value: statusData.confirmed, color: "#22C55E" },
+          { name: "Completed", value: statusData.completed, color: "#3B82F6" },
+          { name: "Cancelled", value: statusData.cancelled, color: "#EF4444" },
         ].filter((d) => d.value > 0);
         setBookingsByStatus(pieData);
       }
@@ -151,18 +151,19 @@ const Analytics = () => {
               ) : (
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={dailyMessages}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(240, 15%, 18%)" />
-                    <XAxis dataKey="name" stroke="hsl(215, 20%, 55%)" />
-                    <YAxis stroke="hsl(215, 20%, 55%)" allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" />
+                    <YAxis stroke="hsl(var(--muted-foreground))" allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "hsl(240, 15%, 8%)",
-                        border: "1px solid hsl(240, 15%, 18%)",
+                        backgroundColor: "hsl(var(--card))",
+                        borderColor: "hsl(var(--border))",
+                        color: "hsl(var(--card-foreground))",
                         borderRadius: "8px",
                       }}
                     />
-                    <Bar dataKey="incoming" name="Received" fill="hsl(263, 70%, 58%)" radius={[4, 4, 0, 0]} stackId="a" />
-                    <Bar dataKey="outgoing" name="Sent" fill="hsl(187, 94%, 43%)" radius={[4, 4, 0, 0]} stackId="a" />
+                    <Bar dataKey="incoming" name="Received" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} stackId="a" />
+                    <Bar dataKey="outgoing" name="Sent" fill="hsl(var(--sidebar-ring))" radius={[4, 4, 0, 0]} stackId="a" opacity={0.5} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -208,8 +209,9 @@ const Analytics = () => {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "hsl(240, 15%, 8%)",
-                            border: "1px solid hsl(240, 15%, 18%)",
+                            backgroundColor: "hsl(var(--card))",
+                            borderColor: "hsl(var(--border))",
+                            color: "hsl(var(--card-foreground))",
                             borderRadius: "8px",
                           }}
                         />
